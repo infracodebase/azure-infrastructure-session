@@ -208,14 +208,34 @@ az vmss list --query "[].{Name:name, ResourceGroup:resourceGroup, Capacity:sku.c
 
 ## Cost Estimation
 
-Estimated monthly costs for different environments:
+Comprehensive cost breakdown for different environments:
 
-| Environment | Estimated Cost/Month |
-|-------------|---------------------|
-| Development | $500-800 USD |
-| Production | $2000-4000 USD |
+| Environment | Monthly Cost (USD) | Annual Cost (USD) | Key Characteristics |
+|-------------|-------------------|-------------------|---------------------|
+| **Development** | $585 - $925 | $7,020 - $11,100 | Small VMs, shared services, basic monitoring |
+| **Staging** | $1,075 - $1,685 | $12,900 - $20,220 | Medium VMs, moderate scaling, enhanced monitoring |
+| **Production** | $3,230 - $8,770 | $38,760 - $105,240 | Large VMs, high availability, premium features |
 
-*Costs vary based on actual usage, data transfer, and optional features.*
+*Estimates include all infrastructure components. Costs vary based on actual usage, region, and optimization strategies.*
+
+### 📊 Detailed Cost Analysis
+
+- **[COST_BREAKDOWN.md](./COST_BREAKDOWN.md)** - Complete cost analysis with optimization strategies
+- **[COST_COMPARISON.csv](./COST_COMPARISON.csv)** - Detailed service-by-service cost comparison
+- **[scripts/cost-calculator.sh](./scripts/cost-calculator.sh)** - Interactive cost estimation tool
+
+### 💡 Cost Optimization
+
+Key savings opportunities:
+- **Reserved Instances**: Save 30-72% on predictable workloads
+- **Azure Hybrid Benefit**: Save up to 40% on Windows VMs
+- **Auto-scaling**: Optimize resource usage based on demand
+- **Spot VMs**: Save up to 90% on development/testing workloads
+
+Run the interactive cost calculator:
+```bash
+./scripts/cost-calculator.sh
+```
 
 ## Support
 
