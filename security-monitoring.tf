@@ -31,7 +31,7 @@ resource "azurerm_key_vault" "main" {
   tags                = local.common_tags
 
   # Enable advanced features
-  enable_rbac_authorization       = true
+  enable_rbac_authorization       = false
   enabled_for_deployment         = true
   enabled_for_disk_encryption    = true
   enabled_for_template_deployment = true

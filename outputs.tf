@@ -69,7 +69,7 @@ output "backend_vmss_id" {
 # Load Balancer Information
 output "internal_load_balancer_private_ip" {
   description = "Private IP address of the internal load balancer"
-  value       = azurerm_lb.internal.private_ip_address
+  value       = azurerm_lb.internal.frontend_ip_configuration[0].private_ip_address
 }
 
 # Firewall Information

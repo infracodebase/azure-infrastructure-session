@@ -15,10 +15,10 @@ apt-get install -y nginx curl jq
 curl -sL https://aka.ms/InstallAzureCLIDeb | bash
 
 # Create a simple health check endpoint
-cat > /var/www/html/health << 'EOF'
+cat > /var/www/html/health << EOF
 {
   "status": "healthy",
-  "timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+  "timestamp": "\$(date -u +%Y-%m-%dT%H:%M:%SZ)",
   "environment": "${environment}",
   "server": "frontend",
   "version": "1.0.0"
@@ -26,7 +26,7 @@ cat > /var/www/html/health << 'EOF'
 EOF
 
 # Create a simple index page
-cat > /var/www/html/index.html << 'EOF'
+cat > /var/www/html/index.html << EOF
 <!DOCTYPE html>
 <html>
 <head>
@@ -78,7 +78,7 @@ cat > /var/www/html/index.html << 'EOF'
 EOF
 
 # Configure nginx
-cat > /etc/nginx/sites-available/default << 'EOF'
+cat > /etc/nginx/sites-available/default << EOF
 server {
     listen 80 default_server;
     listen [::]:80 default_server;
@@ -125,7 +125,7 @@ apt-get install -y unattended-upgrades
 echo 'Unattended-Upgrade::Automatic-Reboot "false";' >> /etc/apt/apt.conf.d/50unattended-upgrades
 
 # Setup log rotation
-cat > /etc/logrotate.d/webapp << 'EOF'
+cat > /etc/logrotate.d/webapp << EOF
 /var/log/nginx/*.log {
     daily
     missingok

@@ -81,6 +81,66 @@ resource "azurerm_subnet" "private_endpoints" {
 
 # Network Security Groups
 
+# Application Gateway NSG
+resource "azurerm_network_security_group" "app_gateway" {
+  name                = "${local.naming_prefix}-appgw-nsg"
+  location            = azurerm_resource_group.spoke.location
+  resource_group_name = azurerm_resource_group.spoke.name
+  tags                = local.common_tags
+
+  # Allow HTTP from Internet
+  security_rule {
+    name                       = "AllowHTTP"
+    priority                   = 1000
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "80"
+    source_address_prefix      = "Internet"
+    destination_address_prefix = "*"
+  }
+
+  # Allow HTTPS from Internet
+  security_rule {
+    name                       = "AllowHTTPS"
+    priority                   = 1010
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "443"
+    source_address_prefix      = "Internet"
+    destination_address_prefix = "*"
+  }
+
+  # Allow Gateway Manager (required for health probes)
+  security_rule {
+    name                       = "AllowGatewayManager"
+    priority                   = 1020
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "65200-65535"
+    source_address_prefix      = "GatewayManager"
+    destination_address_prefix = "*"
+  }
+
+  # Deny all other inbound traffic
+  security_rule {
+    name                       = "DenyAllInbound"
+    priority                   = 4096
+    direction                  = "Inbound"
+    access                     = "Deny"
+    protocol                   = "*"
+    source_port_range          = "*"
+    destination_port_range     = "*"
+    source_address_prefix      = "*"
+    destination_address_prefix = "*"
+  }
+}
+
 # Frontend NSG
 resource "azurerm_network_security_group" "frontend" {
   name                = "${local.naming_prefix}-frontend-nsg"
@@ -236,6 +296,11 @@ resource "azurerm_network_security_group" "private_endpoints" {
 }
 
 # Associate NSGs with subnets
+resource "azurerm_subnet_network_security_group_association" "app_gateway" {
+  subnet_id                 = azurerm_subnet.app_gateway.id
+  network_security_group_id = azurerm_network_security_group.app_gateway.id
+}
+
 resource "azurerm_subnet_network_security_group_association" "frontend" {
   subnet_id                 = azurerm_subnet.frontend.id
   network_security_group_id = azurerm_network_security_group.frontend.id

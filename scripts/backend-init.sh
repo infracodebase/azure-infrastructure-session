@@ -20,7 +20,7 @@ mkdir -p /opt/backend-app
 cd /opt/backend-app
 
 # Create a simple Node.js backend application
-cat > package.json << 'EOF'
+cat > package.json << EOF
 {
   "name": "backend-app",
   "version": "1.0.0",
@@ -41,7 +41,7 @@ EOF
 npm install
 
 # Create the main application
-cat > app.js << 'EOF'
+cat > app.js << EOF
 const express = require('express');
 const cors = require('cors');
 const os = require('os');
@@ -123,7 +123,7 @@ app.listen(port, '0.0.0.0', () => {
 EOF
 
 # Create systemd service for the backend app
-cat > /etc/systemd/system/backend-app.service << 'EOF'
+cat > /etc/systemd/system/backend-app.service << EOF
 [Unit]
 Description=Backend Application
 After=network.target
@@ -148,7 +148,7 @@ EOF
 chown -R www-data:www-data /opt/backend-app
 
 # Configure nginx as reverse proxy
-cat > /etc/nginx/sites-available/default << 'EOF'
+cat > /etc/nginx/sites-available/default << EOF
 server {
     listen 80 default_server;
     listen [::]:80 default_server;
@@ -208,7 +208,7 @@ apt-get install -y unattended-upgrades
 echo 'Unattended-Upgrade::Automatic-Reboot "false";' >> /etc/apt/apt.conf.d/50unattended-upgrades
 
 # Setup log rotation
-cat > /etc/logrotate.d/backend-app << 'EOF'
+cat > /etc/logrotate.d/backend-app << EOF
 /var/log/nginx/*.log {
     daily
     missingok

@@ -49,9 +49,9 @@ resource "azurerm_application_gateway" "main" {
   tags                = local.common_tags
 
   sku {
-    name     = var.app_gateway_sku
-    tier     = var.app_gateway_sku
-    capacity = 2 # Minimum for zone redundancy
+    name = var.app_gateway_sku
+    tier = var.app_gateway_sku
+    # Remove capacity when using autoscale_configuration
   }
 
   # Autoscaling configuration
@@ -141,7 +141,6 @@ resource "azurerm_lb" "internal" {
     name                          = "internal-frontend-ip"
     subnet_id                     = azurerm_subnet.internal_lb.id
     private_ip_address_allocation = "Dynamic"
-    zones                         = local.availability_zones # Zone redundant
   }
 }
 
