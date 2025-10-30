@@ -1,0 +1,56 @@
+# Azure Landing Zone Configuration Example
+# Copy this file to terraform.tfvars and customize the values
+
+# Core Configuration
+project_name = "azlz"
+environment  = "dev"
+location     = "East US 2"
+owner        = "Platform Team"
+cost_center  = "IT-Infrastructure"
+
+# Network Configuration
+hub_vnet_address_space   = ["10.0.0.0/16"]
+spoke_vnet_address_space = ["10.1.0.0/16"]
+
+# Subnet prefixes within hub network
+gateway_subnet_prefix         = "10.0.255.0/27"  # For VPN/ExpressRoute Gateway
+azure_bastion_subnet_prefix   = "10.0.254.0/27"  # For Azure Bastion
+firewall_subnet_prefix        = "10.0.253.0/26"  # For Azure Firewall
+
+# Application Configuration
+app_gateway_sku = "WAF_v2"  # Options: Standard_v2, WAF_v2
+
+# Virtual Machine Configuration
+vm_frontend_sku = "Standard_B2s"   # Frontend VM size
+vm_backend_sku  = "Standard_B2ms"  # Backend VM size
+
+# VM Scale Set Capacity
+vmss_frontend_capacity = 3  # Initial frontend instances (min 2 for zone redundancy)
+vmss_backend_capacity  = 3  # Initial backend instances (min 2 for zone redundancy)
+
+# Security Configuration
+admin_username = "azureadmin"  # VM admin username
+key_vault_sku  = "standard"    # Options: standard, premium
+
+# Monitoring Configuration
+log_retention_days = 30  # Log retention period (30-730 days)
+
+# Feature Toggles
+enable_ddos_protection    = true   # Enable DDoS protection (recommended for production)
+enable_private_endpoints  = true   # Enable private endpoints for PaaS services
+enable_defender_for_cloud = true   # Enable Microsoft Defender for Cloud
+
+# Example Production Values:
+# project_name = "contoso"
+# environment  = "prod"
+# location     = "East US 2"
+# app_gateway_sku = "WAF_v2"
+# vm_frontend_sku = "Standard_D2s_v3"
+# vm_backend_sku = "Standard_D4s_v3"
+# vmss_frontend_capacity = 6
+# vmss_backend_capacity = 6
+# key_vault_sku = "premium"
+# log_retention_days = 90
+# enable_ddos_protection = true
+# enable_private_endpoints = true
+# enable_defender_for_cloud = true
